@@ -1,68 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Render Header Placeholder (Centred inside a max-width 480px container)
+  // 1. Render Header Placeholder (Direct horizontal scroll menu instead of hamburger)
   const headerPlaceholder = document.getElementById('header-placeholder');
   if (headerPlaceholder) {
     headerPlaceholder.innerHTML = `
-      <header class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 glass-nav border-b border-outline-variant/30 h-20 transition-all duration-300">
-        <div class="flex justify-between items-center px-6 h-full w-full mx-auto">
-          <a href="index.html" class="flex items-center gap-2 max-w-[80%]">
-            <span class="material-symbols-outlined text-primary text-2xl shrink-0" data-original-icon="architecture">architecture</span>
+      <header class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-50 glass-nav border-b border-outline-variant/30 flex flex-col justify-between py-3.5 transition-all duration-300">
+        <!-- Row 1: Logo & Title -->
+        <div class="flex items-center justify-center w-full px-6 mb-2">
+          <a href="index.html" class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary text-2xl shrink-0">architecture</span>
             <div class="flex flex-col">
-              <h1 class="font-display-lg text-[10px] tracking-[0.1em] text-primary uppercase whitespace-normal leading-tight font-bold">
-                K.P.K. & BROTHERS
+              <h1 class="font-display-lg text-[9px] tracking-[0.15em] text-primary uppercase leading-tight font-bold">
+                KHATIK POKHARLAL KANIRAM & BROTHERS
               </h1>
-              <span class="font-label-caps text-[7px] text-on-surface-variant/60 tracking-widest">EST. 1999</span>
             </div>
           </a>
-          <div class="flex items-center gap-2">
-            <button onclick="toggleDrawer()" class="p-2 text-primary focus:outline-none" aria-label="Toggle Navigation Menu">
-              <span class="material-symbols-outlined text-2xl">menu</span>
-            </button>
-          </div>
         </div>
+        <!-- Row 2: Direct Horizontally Scrollable Navigation Strip -->
+        <nav class="flex gap-5 overflow-x-auto pb-1 px-6 w-full no-scrollbar justify-start">
+          <a href="index.html" id="nav-home" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">HOME</a>
+          <a href="products.html" id="nav-products" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">PRODUCTS</a>
+          <a href="brands.html" id="nav-brands" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">BRANDS</a>
+          <a href="gallery.html" id="nav-gallery" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">GALLERY</a>
+          <a href="projects.html" id="nav-projects" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">PROJECTS</a>
+          <a href="services.html" id="nav-services" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">SERVICES</a>
+          <a href="about.html" id="nav-about" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">ABOUT</a>
+          <a href="contact.html" id="nav-contact" class="font-label-caps text-[9px] text-on-surface-variant hover:text-secondary transition-colors py-1 whitespace-nowrap tracking-wider font-bold">CONTACT</a>
+        </nav>
       </header>
-
-      <!-- Mobile Navigation Drawer (Framed inside the 480px mobile screen) -->
-      <div class="fixed inset-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-[60] bg-black/40 backdrop-blur-sm hidden transition-opacity duration-300" id="drawer" onclick="toggleDrawer()">
-        <div class="h-screen w-72 absolute left-0 top-0 bg-surface shadow-xl flex flex-col p-6 space-y-4 -translate-x-full transition-transform duration-500" id="drawer-content" onclick="event.stopPropagation()">
-          <div class="flex justify-between items-center mb-6">
-            <div class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-primary text-2xl">architecture</span>
-              <span class="font-headline-sm text-sm tracking-wider text-primary font-bold">K.P.K. & BROS</span>
-            </div>
-            <button class="material-symbols-outlined" onclick="toggleDrawer()">close</button>
-          </div>
-          <div class="flex flex-col gap-1 overflow-y-auto">
-            <a href="index.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-home">
-              <span class="material-symbols-outlined">home</span> HOME
-            </a>
-            <a href="products.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-products">
-              <span class="material-symbols-outlined">layers</span> PRODUCTS
-            </a>
-            <a href="brands.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-brands">
-              <span class="material-symbols-outlined">verified</span> BRANDS
-            </a>
-            <a href="gallery.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-gallery">
-              <span class="material-symbols-outlined">collections</span> GALLERY
-            </a>
-            <a href="projects.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-projects">
-              <span class="material-symbols-outlined">apartment</span> PROJECTS
-            </a>
-            <a href="services.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-services">
-              <span class="material-symbols-outlined">construction</span> SERVICES
-            </a>
-            <a href="about.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-about">
-              <span class="material-symbols-outlined">info</span> ABOUT US
-            </a>
-            <a href="contact.html" class="flex items-center gap-4 p-4 hover:bg-surface-container-high transition-colors text-on-surface-variant font-label-caps text-label-caps" id="drawer-contact">
-              <span class="material-symbols-outlined">mail</span> CONTACT
-            </a>
-          </div>
-          <a href="contact.html?type=quote" class="mt-auto bg-primary text-white text-center py-4 font-label-caps text-label-caps hover:bg-secondary transition-colors tracking-widest">
-            GET QUOTE
-          </a>
-        </div>
-      </div>
     `;
   }
 
@@ -212,30 +176,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeLink) {
       activeLink.classList.remove('text-on-surface-variant');
       activeLink.classList.add('text-secondary', 'border-b-2', 'border-secondary', 'font-bold');
-    }
-  }
-
-  // Drawer Nav Mapping
-  const drawerIdMap = {
-    'index.html': 'drawer-home',
-    'products.html': 'drawer-products',
-    'product-details.html': 'drawer-products',
-    'brands.html': 'drawer-brands',
-    'gallery.html': 'drawer-gallery',
-    'projects.html': 'drawer-projects',
-    'services.html': 'drawer-services',
-    'about.html': 'drawer-about',
-    'contact.html': 'drawer-contact',
-    'faq.html': 'drawer-contact',
-    'testimonials.html': 'drawer-about'
-  };
-
-  const activeDrawerId = drawerIdMap[filename];
-  if (activeDrawerId) {
-    const activeDrawerLink = document.getElementById(activeDrawerId);
-    if (activeDrawerLink) {
-      activeDrawerLink.classList.remove('hover:bg-surface-container-high', 'text-on-surface-variant');
-      activeDrawerLink.classList.add('bg-secondary-container', 'text-on-secondary-container', 'font-bold');
+      
+      // Auto-scroll the active menu link into view inside horizontal bar
+      setTimeout(() => {
+        activeLink.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }, 100);
     }
   }
 
@@ -244,27 +189,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('header');
     if (header) {
       if (window.scrollY > 50) {
-        header.classList.add('h-16', 'shadow-sm');
-        header.classList.remove('h-20');
+        header.classList.add('shadow-sm', 'bg-white/95');
       } else {
-        header.classList.add('h-20');
-        header.classList.remove('h-16', 'shadow-sm');
+        header.classList.remove('shadow-sm', 'bg-white/95');
       }
     }
   });
 });
-
-// 6. Navigation Drawer Toggle Function
-window.toggleDrawer = function() {
-  const drawer = document.getElementById('drawer');
-  const content = document.getElementById('drawer-content');
-  if (drawer && content) {
-    if (drawer.classList.contains('hidden')) {
-      drawer.classList.remove('hidden');
-      setTimeout(() => content.classList.remove('-translate-x-full'), 10);
-    } else {
-      content.classList.add('-translate-x-full');
-      setTimeout(() => drawer.classList.add('hidden'), 500);
-    }
-  }
-};
