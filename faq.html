@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | KHATIK POKHARLAL KANIRAM & BROTHERS</title>
+  <meta name="description" content="Find answers to common questions about showroom hours, shipping, custom cuts, layout mapping, and quotes at KPK & Brothers.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    try {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          screens: { 'sm': '99999px', 'md': '99999px', 'lg': '99999px', 'xl': '99999px', '2xl': '99999px' },
+          extend: {
+            colors: {
+              "surface-container-low": "#f6f3f2",
+              "surface-variant": "#e4e2e1",
+              "background": "#fcf9f8",
+              "on-surface": "#1b1c1c",
+              "on-surface-variant": "#4c4546",
+              "primary": "#000000",
+              "secondary": "#735c00",
+              "secondary-container": "#fed65b",
+              "on-secondary-container": "#745c00",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#fcf9f8",
+              "surface-container": "#f0eded"
+            },
+            borderRadius: {
+              "DEFAULT": "0px",
+              "lg": "0px",
+              "xl": "0px",
+              "full": "9999px"
+            },
+            spacing: {
+              "container-max": "1440px",
+              "margin-mobile": "20px",
+              "margin-desktop": "80px",
+              "base": "8px",
+              "gutter": "24px"
+            }
+          }
+        }
+      }
+    } catch(_e) {}
+  </script>
+  
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface select-none">
+
+  <!-- Header Section Injection -->
+  <div id="header-placeholder"></div>
+
+  <main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative">
+    <div class="stone-texture-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="mb-16 relative z-10">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-px w-12 bg-secondary"></div>
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest">KNOWLEDGE BASE</span>
+      </div>
+      <h2 class="font-display-lg text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 max-w-3xl font-bold">
+        Frequently Asked Questions
+      </h2>
+      <p class="text-on-surface-variant max-w-xl font-body-lg text-sm sm:text-base leading-relaxed">
+        Have questions about marble thickness mapping, customized size cutting, or logistics delivery in Vadodara? Read below or connect with our founders.
+      </p>
+    </section>
+
+    <!-- FAQ Accordions Container -->
+    <div class="max-w-4xl mx-auto space-y-4 relative z-10">
+      
+      <!-- FAQ 1 -->
+      <div class="border border-outline-variant/30 bg-white">
+        <button onclick="toggleFaq(0)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none group">
+          <span class="font-headline-sm text-sm sm:text-base text-primary font-bold group-hover:text-secondary transition-colors">Do you ship materials outside Vadodara?</span>
+          <span class="material-symbols-outlined text-secondary transition-transform duration-300" id="faq-icon-0">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out border-t border-transparent" id="faq-content-0">
+          <p class="p-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            Yes, our priority logistics flatbed vehicles ship nationwide, specifically serving Gujarat. Slabs are crated using custom wooden A-frames to prevent cracking.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 2 -->
+      <div class="border border-outline-variant/30 bg-white">
+        <button onclick="toggleFaq(1)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none group">
+          <span class="font-headline-sm text-sm sm:text-base text-primary font-bold group-hover:text-secondary transition-colors">Can I order customized slab sizes and curves?</span>
+          <span class="material-symbols-outlined text-secondary transition-transform duration-300" id="faq-icon-1">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out border-t border-transparent" id="faq-content-1">
+          <p class="p-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            Absolutely. Our showroom provides precision waterjet cutting services. Provide your CAD architectural maps or template measurements, and we will cut slabs to your exact requirements.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 3 -->
+      <div class="border border-outline-variant/30 bg-white">
+        <button onclick="toggleFaq(2)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none group">
+          <span class="font-headline-sm text-sm sm:text-base text-primary font-bold group-hover:text-secondary transition-colors">How do you ensure matching pattern veining flow?</span>
+          <span class="material-symbols-outlined text-secondary transition-transform duration-300" id="faq-icon-2">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out border-t border-transparent" id="faq-content-2">
+          <p class="p-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            We provide custom dry-lay mapping in our showroom. We lay out adjacent slabs on the floor so you and your architect can visually inspect veining flow before finalizing details and loading.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 4 -->
+      <div class="border border-outline-variant/30 bg-white">
+        <button onclick="toggleFaq(3)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none group">
+          <span class="font-headline-sm text-sm sm:text-base text-primary font-bold group-hover:text-secondary transition-colors">Why are prices not listed in the product catalogue?</span>
+          <span class="material-symbols-outlined text-secondary transition-transform duration-300" id="faq-icon-3">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out border-t border-transparent" id="faq-content-3">
+          <p class="p-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            As a premium supplier catering specifically to architects, interior designers, and luxury builders, our pricing varies based on bulk slab volume and custom cutting specs. We provide customized quotes to protect trade pricing benefits.
+          </p>
+        </div>
+      </div>
+
+      <!-- FAQ 5 -->
+      <div class="border border-outline-variant/30 bg-white">
+        <button onclick="toggleFaq(4)" class="w-full flex justify-between items-center p-6 text-left focus:outline-none group">
+          <span class="font-headline-sm text-sm sm:text-base text-primary font-bold group-hover:text-secondary transition-colors">What brands are you authorized to sell?</span>
+          <span class="material-symbols-outlined text-secondary transition-transform duration-300" id="faq-icon-4">expand_more</span>
+        </button>
+        <div class="max-h-0 overflow-hidden transition-all duration-300 ease-in-out border-t border-transparent" id="faq-content-4">
+          <p class="p-6 text-xs sm:text-sm text-on-surface-variant leading-relaxed">
+            We maintain direct authorized dealer status with premium global and domestic manufacturers, including CERA, Kajaria, Somany, Kerastone, RAK Ceramics, and Orientbell Tiles.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Still Have Questions Prompt -->
+    <div class="mt-20 text-center space-y-4 relative z-10">
+      <h3 class="font-headline-sm text-xl text-primary font-bold">Still have questions?</h3>
+      <p class="text-on-surface-variant text-sm max-w-sm mx-auto">Connect directly with Uday or Mitesh Khatik for direct answers.</p>
+      <a href="contact.html" class="inline-block bg-primary text-white px-10 py-4 font-label-caps text-[10px] tracking-widest hover:bg-secondary transition-all font-bold uppercase">CONNECT NOW</a>
+    </div>
+
+  </main>
+
+  <!-- Footer Section Injection -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Shared Javascript Helper -->
+  <script src="nav-loader.js"></script>
+
+  <!-- FAQ Accordion Action Script -->
+  <script>
+    function toggleFaq(index) {
+      const content = document.getElementById(`faq-content-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      
+      // Close all other FAQs first
+      const allContents = document.querySelectorAll('[id^="faq-content-"]');
+      const allIcons = document.querySelectorAll('[id^="faq-icon-"]');
+      
+      allContents.forEach((c, i) => {
+        if (i !== index) {
+          c.style.maxHeight = null;
+          c.classList.add('border-transparent');
+          c.classList.remove('border-outline-variant/30');
+          allIcons[i].style.transform = 'rotate(0deg)';
+        }
+      });
+
+      // Toggle current FAQ
+      if (content.style.maxHeight) {
+        content.style.maxHeight = null;
+        content.classList.add('border-transparent');
+        content.classList.remove('border-outline-variant/30');
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        content.style.maxHeight = content.scrollHeight + 'px';
+        content.classList.remove('border-transparent');
+        content.classList.add('border-outline-variant/30');
+        icon.style.transform = 'rotate(180deg)';
+      }
+    }
+  </script>
+</body>
+</html>

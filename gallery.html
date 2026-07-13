@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Showroom Gallery | KHATIK POKHARLAL KANIRAM & BROTHERS</title>
+  <meta name="description" content="Explore our visual gallery showing high-resolution slabs of Calacatta Gold marble, Alaska granite, and glazed tile installations.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    try {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          screens: { 'sm': '99999px', 'md': '99999px', 'lg': '99999px', 'xl': '99999px', '2xl': '99999px' },
+          extend: {
+            colors: {
+              "surface-container-low": "#f6f3f2",
+              "surface-variant": "#e4e2e1",
+              "background": "#fcf9f8",
+              "on-surface": "#1b1c1c",
+              "on-surface-variant": "#4c4546",
+              "primary": "#000000",
+              "secondary": "#735c00",
+              "secondary-container": "#fed65b",
+              "on-secondary-container": "#745c00",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#fcf9f8",
+              "surface-container": "#f0eded"
+            },
+            borderRadius: {
+              "DEFAULT": "0px",
+              "lg": "0px",
+              "xl": "0px",
+              "full": "9999px"
+            },
+            spacing: {
+              "container-max": "1440px",
+              "margin-mobile": "20px",
+              "margin-desktop": "80px",
+              "base": "8px",
+              "gutter": "24px"
+            }
+          }
+        }
+      }
+    } catch(_e) {}
+  </script>
+  
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface select-none">
+
+  <!-- Header Section Injection -->
+  <div id="header-placeholder"></div>
+
+  <main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative">
+    <div class="stone-texture-overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="mb-16 relative z-10">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-px w-12 bg-secondary"></div>
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest">VISUAL EXPERIENCE</span>
+      </div>
+      <h2 class="font-display-lg text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 max-w-3xl font-bold">
+        Material Signatures Gallery
+      </h2>
+      <p class="text-on-surface-variant max-w-xl font-body-lg text-sm sm:text-base leading-relaxed">
+        Walk through our curated collection sheets. Each slab represents nature's geological signature, ready to serve as the canvas for your next residential or commercial project.
+      </p>
+    </section>
+
+    <!-- Bento Grid Gallery -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 relative z-10">
+      
+      <!-- Box 1 (Large Marble Feature) -->
+      <div class="md:col-span-8 group cursor-pointer relative overflow-hidden gold-hairline">
+        <div class="aspect-[16/9] overflow-hidden">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK-kAZB4XuPTI0WLecxxdj6kVgsWOiRRzKB7OZQERnSABl6ST6qJUka9AGBvpBbNr2Uroa1F3_89ajVhRgvvoX1arnMpcTeZ9Ftcf6bfS2trbe8QjXAFGc15T4BGJ93nQlr0idagwlxlIZEVQ3uPRBxH7kANPxltgAoVOfQUCdHYUfLv4mNKI1rwiPgdh_wmnfr_21L1FPb6bv8v7lWPOVN9BAqzyO1KM1pZe_QLzYXhD8xSS8Z0E9gSWq-igKFtVUfkIGneSOMvM" alt="Statuario Signature Slabs">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-60"></div>
+        <div class="absolute bottom-0 left-0 p-8 w-full">
+          <span class="font-label-caps text-white/70 text-[9px] tracking-widest block mb-1">MARBLE</span>
+          <h3 class="font-headline-sm text-xl text-white font-bold">Statuario Signature Slabs</h3>
+          <p class="text-white/80 text-xs mt-1">Imported Italian White Slabs with deep grey veining.</p>
+        </div>
+      </div>
+
+      <!-- Box 2 (Tall Tile Feature) -->
+      <div class="md:col-span-4 group cursor-pointer relative overflow-hidden gold-hairline bg-white p-4 flex flex-col">
+        <div class="aspect-[3/4] overflow-hidden flex-1">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqgTmpYyp7-fiUqIfgzOG6lCxg7I8kP_UAOo_wRg7L1uIIjV3tzJbKRf9y4yry454bzlOfqTJRlYJ1KzXxkqNWLqGiE43Ewv_wcEjVqmrGtSnLJg3QiqUg9JR0ODyqQaDxrQwIlNadaOh90WpkAnhA3nNQ2GhQZVjn2d9fztnXmonaIBjgzlyx9SWSys_5C3qfApvXgozQ4bFJEQWFbBKsokU1lrfYk1z_ILwv2PbSmqWWx9nQg7Y5nCB3NQmud6Q_i36QXPpfO-E" alt="Modernist Porcelains">
+        </div>
+        <div class="pt-6">
+          <span class="font-label-caps text-secondary text-[9px] tracking-widest block mb-1">TILES</span>
+          <h3 class="font-headline-sm text-lg text-primary font-bold">Modernist Porcelains</h3>
+          <p class="text-on-surface-variant text-xs mt-1">Large format tiles for seamless architectural continuity.</p>
+        </div>
+      </div>
+
+      <!-- Box 3 (Square Sanitary Feature) -->
+      <div class="md:col-span-4 group cursor-pointer relative overflow-hidden gold-hairline bg-white p-4">
+        <div class="aspect-square overflow-hidden mb-6">
+          <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGJt5GOIMUSc6v_y6qMjsg9JuukkyoWJ3Kn0P2Sgr60aoEwbkG5CYvbD9tEkpKWJ7xYtKHfkql36QFeoM7LZ4HP2jdWcCLFG85hM1mVkJkkzAjtpxPHLP00x69DdR5HFx90L_TIZ730L5Si-VPRBUEUsHTSqA07cURyAebsrn8i1jaxmEnEyWK4F0f-E5g3EzXFh6j6f29yw9jfp5OR_0GTK01VRFUTTG5lCFgISl3z7Nbs7pG3bELwUrIW2R6x6ajm2QNHR2H8cQ" alt="Artisanal Sanitaryware">
+        </div>
+        <span class="font-label-caps text-secondary text-[9px] tracking-widest block mb-1">SANITARYWARE</span>
+        <h3 class="font-headline-sm text-lg text-primary font-bold">Artisanal Fittings</h3>
+        <p class="text-on-surface-variant text-xs mt-1">Designer matte-gold bathroom fixtures from Kohler.</p>
+      </div>
+
+      <!-- Box 4 (Exotic Granite Feature) -->
+      <div class="md:col-span-8 group relative overflow-hidden gold-hairline">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-0 h-full">
+          <div class="bg-surface-container-high p-8 sm:p-12 flex flex-col justify-center">
+            <span class="font-label-caps text-secondary text-[9px] tracking-widest block mb-2">THE EXOTIC SERIES</span>
+            <h3 class="font-display-lg text-2xl text-primary font-bold mb-4">Brazilian Blue Sodalite</h3>
+            <p class="text-on-surface-variant text-xs leading-relaxed mb-6">
+              A rare gemstone-quality granite slab, perfect for statement kitchen islands and high-contrast feature walls.
+            </p>
+            <a href="products.html?category=Granite" class="inline-flex items-center gap-2 group text-primary font-bold text-xs tracking-wider">
+              <span class="border-b border-primary py-1">EXPLORE GRANITES</span>
+              <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_forward</span>
+            </a>
+          </div>
+          <div class="relative overflow-hidden aspect-[4/3] sm:aspect-auto">
+            <img class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcdwfobAktDwkwm_qXC0vf5ByTElXgErxH1iyqEfcqUklHaDPZPvMKvWG2wgCBiXp-CuK2Vbw_Ox66ZAl5LYNNrAtNLYBcMDRc-7ekrjxDaIsyY19tRyEogiJ8fv5yhJf_5QOAukEDnRhuiADYTkA9JYboVQ6eXtMCsZu_Wo0w9GrPcHX1gI58RdCciNVkpWSGZStGuUmatfDEa1K8ugXe6JX65Ml-tLVT3Unr224ytI2tXzk5mI9r5V3oJ5UgYtOfHxDg_04I5_I" alt="Brazilian Blue Sodalite">
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer Section Injection -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Shared Javascript Helper -->
+  <script src="nav-loader.js"></script>
+</body>
+</html>

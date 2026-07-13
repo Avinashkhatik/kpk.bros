@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Product Catalogue | KHATIK POKHARLAL KANIRAM & BROTHERS</title>
+  <meta name="description" content="Browse our premium catalogue of Italian marble slabs, granite countertops, vitrified wall & floor tiles, and luxury sanitary fittings.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    try {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          screens: { 'sm': '99999px', 'md': '99999px', 'lg': '99999px', 'xl': '99999px', '2xl': '99999px' },
+          extend: {
+            colors: {
+              "surface-container-low": "#f6f3f2",
+              "surface-variant": "#e4e2e1",
+              "background": "#fcf9f8",
+              "on-surface": "#1b1c1c",
+              "on-surface-variant": "#4c4546",
+              "primary": "#000000",
+              "secondary": "#735c00",
+              "secondary-container": "#fed65b",
+              "on-secondary-container": "#745c00",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#fcf9f8",
+              "surface-container": "#f0eded"
+            },
+            borderRadius: {
+              "DEFAULT": "0px",
+              "lg": "0px",
+              "xl": "0px",
+              "full": "9999px"
+            },
+            spacing: {
+              "container-max": "1440px",
+              "margin-mobile": "20px",
+              "margin-desktop": "80px",
+              "base": "8px",
+              "gutter": "24px"
+            }
+          }
+        }
+      }
+    } catch(_e) {}
+  </script>
+  
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface select-none">
+
+  <!-- Header Section Injection -->
+  <div id="header-placeholder"></div>
+
+  <main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative">
+    <div class="stone-texture-overlay"></div>
+    
+    <!-- Hero Section -->
+    <div class="mb-16 relative z-10">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="h-px w-12 bg-secondary"></div>
+        <span class="font-label-caps text-label-caps text-secondary tracking-widest">ARCHITECTURAL SURFACES</span>
+      </div>
+      <h2 class="font-display-lg text-3xl sm:text-4xl md:text-5xl leading-tight mb-6 max-w-3xl font-bold">
+        Curated Catalogue of Stones & Tiles
+      </h2>
+      <p class="text-on-surface-variant max-w-xl font-body-lg text-sm sm:text-base leading-relaxed">
+        Explore our premium, hand-selected slabs and tiles. Filter by material type to discover Carrara marbles, Brazilian granites, Italian large-format tiles, and designer sanitary fittings.
+      </p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter mb-12 py-4 border-y border-outline-variant/30 relative z-10">
+      <div class="flex gap-4 sm:gap-8 overflow-x-auto pb-2 no-scrollbar" id="category-tabs">
+        <button onclick="filterCategory('All')" class="category-tab font-label-caps text-xs text-primary border-b-2 border-primary pb-2 whitespace-nowrap font-bold focus:outline-none">ALL COLLECTIONS</button>
+        <button onclick="filterCategory('Marble')" class="category-tab font-label-caps text-xs text-on-surface-variant hover:text-secondary pb-2 whitespace-nowrap focus:outline-none">ITALIAN MARBLE</button>
+        <button onclick="filterCategory('Granite')" class="category-tab font-label-caps text-xs text-on-surface-variant hover:text-secondary pb-2 whitespace-nowrap focus:outline-none">GRANITE & KOTA</button>
+        <button onclick="filterCategory('Tiles')" class="category-tab font-label-caps text-xs text-on-surface-variant hover:text-secondary pb-2 whitespace-nowrap focus:outline-none">VITRIFIED TILES</button>
+        <button onclick="filterCategory('Sanitaryware')" class="category-tab font-label-caps text-xs text-on-surface-variant hover:text-secondary pb-2 whitespace-nowrap focus:outline-none">SANITARYWARE</button>
+      </div>
+      <div class="flex items-center gap-4 shrink-0">
+        <span class="font-label-caps text-[10px] text-on-surface-variant tracking-wider">SORT BY:</span>
+        <select onchange="sortProducts(this.value)" class="bg-transparent border-none font-label-caps text-[10px] text-primary focus:ring-0 cursor-pointer tracking-widest uppercase">
+          <option value="default">DEFAULT ORDER</option>
+          <option value="name-asc">NAME: A-Z</option>
+          <option value="name-desc">NAME: Z-A</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10" id="product-grid">
+      <!-- Injected Dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="empty-state" class="hidden text-center py-24 relative z-10">
+      <span class="material-symbols-outlined text-outline-variant/60 text-6xl mb-4">search_off</span>
+      <p class="font-headline-sm text-lg text-on-surface-variant">No materials found in this category.</p>
+    </div>
+  </main>
+
+  <!-- Footer Section Injection -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Shared Javascript Helper -->
+  <script src="nav-loader.js"></script>
+  <!-- Catalogue Data -->
+  <script src="products-data.js"></script>
+  
+  <!-- Catalogue Dynamic Rendering Script -->
+  <script>
+    let currentCategory = 'All';
+    let currentSort = 'default';
+
+    // Parse category from URL query parameters
+    const urlParams = new URLSearchParams(window.location.search);
+    const categoryParam = urlParams.get('category');
+    if (categoryParam) {
+      // Map parameters to exact category names
+      const categoryMap = {
+        'Marble': 'Marble',
+        'Granite': 'Granite',
+        'Tiles': 'Tiles',
+        'Sanitaryware': 'Sanitaryware'
+      };
+      if (categoryMap[categoryParam]) {
+        currentCategory = categoryMap[categoryParam];
+      }
+    }
+
+    // Render initial products
+    window.addEventListener('DOMContentLoaded', () => {
+      // Highlight the correct tab on load
+      updateTabHighlight();
+      renderProducts();
+    });
+
+    function filterCategory(category) {
+      currentCategory = category;
+      // Update URL query parameters silently
+      const newUrl = window.location.protocol + "//" + window.location.host + window.location.pathname + (category !== 'All' ? `?category=${category}` : '');
+      window.history.pushState({ path: newUrl }, '', newUrl);
+      
+      updateTabHighlight();
+      renderProducts();
+    }
+
+    function updateTabHighlight() {
+      const tabs = document.querySelectorAll('.category-tab');
+      const categoryNames = ['All', 'Marble', 'Granite', 'Tiles', 'Sanitaryware'];
+      
+      tabs.forEach((tab, index) => {
+        const cat = categoryNames[index];
+        if (cat === currentCategory) {
+          tab.classList.remove('text-on-surface-variant', 'hover:text-secondary');
+          tab.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+        } else {
+          tab.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+          tab.classList.add('text-on-surface-variant', 'hover:text-secondary');
+        }
+      });
+    }
+
+    function sortProducts(sortBy) {
+      currentSort = sortBy;
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const emptyState = document.getElementById('empty-state');
+      
+      // Filter list
+      let list = productsData;
+      if (currentCategory !== 'All') {
+        list = productsData.filter(p => p.category === currentCategory);
+      }
+      
+      // Sort list
+      if (currentSort === 'name-asc') {
+        list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      } else if (currentSort === 'name-desc') {
+        list = [...list].sort((a, b) => b.name.localeCompare(a.name));
+      }
+      
+      // Clear grid
+      grid.innerHTML = '';
+      
+      if (list.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      
+      grid.classList.remove('hidden');
+      emptyState.classList.add('hidden');
+      
+      list.forEach(prod => {
+        const card = document.createElement('div');
+        card.className = 'glass-card flex flex-col justify-between group overflow-hidden border border-outline-variant/30 bg-white p-4 h-full';
+        
+        // Build finishes HTML
+        const finishesHTML = prod.finishes.map(f => `<span class="px-2 py-0.5 border border-outline-variant/40 text-[9px] font-label-caps tracking-tighter text-on-surface-variant/80 uppercase">${f}</span>`).join(' ');
+        // Build sizes HTML
+        const sizesHTML = prod.sizes.slice(0, 2).map(s => `<span class="px-2 py-0.5 bg-surface-container-low text-[9px] font-label-caps tracking-tighter text-secondary uppercase">${s}</span>`).join(' ');
+
+        card.innerHTML = `
+          <div>
+            <div class="relative overflow-hidden aspect-[4/3] bg-surface-container mb-6 border border-outline-variant/20">
+              <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${prod.images[0]}" alt="${prod.name}">
+              <div class="absolute top-3 left-3">
+                <span class="bg-white/90 backdrop-blur-md px-2.5 py-0.5 font-label-caps text-[8px] tracking-widest border border-outline-variant/30 uppercase font-semibold">${prod.category}</span>
+              </div>
+            </div>
+            <div class="space-y-3">
+              <div class="flex justify-between items-start gap-2">
+                <div>
+                  <span class="font-label-caps text-[9px] text-secondary tracking-widest uppercase font-semibold">${prod.brand}</span>
+                  <h3 class="font-headline-sm text-xl text-primary font-bold mt-0.5">${prod.name}</h3>
+                </div>
+              </div>
+              <p class="text-on-surface-variant text-xs line-clamp-2 leading-relaxed">${prod.description}</p>
+              
+              <div class="flex flex-wrap gap-1.5 pt-2">
+                ${sizesHTML}
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${finishesHTML}
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex gap-3 pt-6 mt-6 border-t border-outline-variant/20">
+            <a href="product-details.html?id=${prod.id}" class="flex-1 text-center bg-primary text-white py-3 font-label-caps text-[10px] hover:bg-secondary transition-all tracking-widest font-semibold uppercase">
+              VIEW DETAILS
+            </a>
+            <a href="contact.html?type=quote&product=${prod.id}" class="px-4 border border-primary hover:bg-primary hover:text-white transition-all flex items-center justify-center" aria-label="Request Quote">
+              <span class="material-symbols-outlined text-sm">request_quote</span>
+            </a>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+  </script>
+</body>
+</html>

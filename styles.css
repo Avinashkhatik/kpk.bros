@@ -1,0 +1,160 @@
+/* Premium Stylesheet - Khatik Pokharlal Kaniram & Brothers */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200');
+
+/* Custom Base Configs */
+html {
+  background-color: #0b0a0a; /* Dark background wrapper for desktop framing */
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fcf9f8;
+  color: #1b1c1c;
+  overflow-x: hidden;
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+  border-left: 1px solid rgba(115, 92, 0, 0.1);
+  border-right: 1px solid rgba(115, 92, 0, 0.1);
+}
+
+/* Material Symbols Outlined custom styling */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Stone Grain/Marble Texture Overlay */
+.stone-texture {
+  background-image: url("https://www.transparenttextures.com/patterns/honed-granite.png");
+  opacity: 0.03;
+  pointer-events: none;
+}
+.stone-texture-overlay {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://www.transparenttextures.com/patterns/honed-granite.png");
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Glassmorphic Navigation and Cards */
+.glass-nav {
+  background: rgba(252, 249, 248, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s ease-in-out;
+}
+.glass-header {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(207, 196, 197, 0.3);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-card:hover {
+  border-color: #735c00;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(115, 92, 0, 0.05);
+}
+.glass-panel {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(207, 196, 197, 0.3);
+}
+
+/* Gold border highlights */
+.gold-hairline {
+  border: 1px solid rgba(115, 92, 0, 0.2);
+  transition: border-color 0.4s ease;
+}
+.gold-hairline:hover {
+  border-color: rgba(115, 92, 0, 0.8);
+}
+
+/* Hero Zoom animation */
+.hero-zoom {
+  animation: heroZoomBg 20s infinite alternate ease-in-out;
+}
+@keyframes heroZoomBg {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.08); }
+}
+
+/* Infinite Marquee Loop for Authorized Dealers */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+.marquee-content {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+.marquee-content:hover {
+  animation-play-state: paused;
+}
+
+/* Vertical Gold Progress Line for Showroom journey */
+.vertical-gold-progress::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background-color: rgba(115, 92, 0, 0.15);
+  transform: translateX(-50%);
+}
+.vertical-gold-progress-fill {
+  position: absolute;
+  left: 50%;
+  width: 2px;
+  background-color: #735c00;
+  transform: translateX(-50%);
+  transition: all 0.5s ease;
+}
+
+/* Masonry grid for tile catalogue */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+
+/* Scroll Animation Utilities */
+.reveal-in {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hide scrollbars but preserve functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

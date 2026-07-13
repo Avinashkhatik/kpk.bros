@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Material Details | KHATIK POKHARLAL KANIRAM & BROTHERS</title>
+  <meta name="description" content="View specifications, sizes, finishes, and request quote for our premium tiles, marble, and granite collection.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    try {
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          screens: { 'sm': '99999px', 'md': '99999px', 'lg': '99999px', 'xl': '99999px', '2xl': '99999px' },
+          extend: {
+            colors: {
+              "surface-container-low": "#f6f3f2",
+              "surface-variant": "#e4e2e1",
+              "background": "#fcf9f8",
+              "on-surface": "#1b1c1c",
+              "on-surface-variant": "#4c4546",
+              "primary": "#000000",
+              "secondary": "#735c00",
+              "secondary-container": "#fed65b",
+              "on-secondary-container": "#745c00",
+              "surface-container-lowest": "#ffffff",
+              "surface": "#fcf9f8",
+              "surface-container": "#f0eded"
+            },
+            borderRadius: {
+              "DEFAULT": "0px",
+              "lg": "0px",
+              "xl": "0px",
+              "full": "9999px"
+            },
+            spacing: {
+              "container-max": "1440px",
+              "margin-mobile": "20px",
+              "margin-desktop": "80px",
+              "base": "8px",
+              "gutter": "24px"
+            }
+          }
+        }
+      }
+    } catch(_e) {}
+  </script>
+  
+  <!-- Shared Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-background text-on-surface select-none">
+
+  <!-- Header Section Injection -->
+  <div id="header-placeholder"></div>
+
+  <main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto relative">
+    <div class="stone-texture-overlay"></div>
+
+    <!-- Product Loader Container -->
+    <div id="product-container" class="relative z-10">
+      <!-- Loading State -->
+      <div id="loading" class="text-center py-24">
+        <div class="inline-block animate-spin w-8 h-8 border-2 border-primary border-t-transparent rounded-full"></div>
+        <p class="font-label-caps text-xs text-on-surface-variant mt-4 tracking-widest">LOADING PRODUCT DETAILS...</p>
+      </div>
+
+      <!-- Error State (hidden) -->
+      <div id="error" class="hidden text-center py-24">
+        <span class="material-symbols-outlined text-outline text-5xl mb-4">warning</span>
+        <h3 class="font-headline-sm text-xl text-primary font-bold">Product Not Found</h3>
+        <p class="text-on-surface-variant text-sm mt-2 max-w-md mx-auto">We couldn't locate the requested material. It may have been removed or renamed.</p>
+        <a href="products.html" class="inline-block mt-6 bg-primary text-white px-8 py-3 font-label-caps text-[10px] tracking-widest hover:bg-secondary transition-all">BACK TO CATALOGUE</a>
+      </div>
+
+      <!-- Detail Page Content (hidden until loaded) -->
+      <div id="details-content" class="hidden space-y-16">
+        <!-- Breadcrumbs -->
+        <nav class="flex items-center gap-2 text-xs font-label-caps text-on-surface-variant/80 border-b border-outline-variant/30 pb-4">
+          <a href="index.html" class="hover:text-secondary">HOME</a>
+          <span class="material-symbols-outlined text-xs">chevron_right</span>
+          <a href="products.html" class="hover:text-secondary">PRODUCTS</a>
+          <span class="material-symbols-outlined text-xs">chevron_right</span>
+          <span id="breadcrumb-category" class="text-secondary font-bold uppercase">CATEGORY</span>
+          <span class="material-symbols-outlined text-xs">chevron_right</span>
+          <span id="breadcrumb-name" class="text-primary font-bold uppercase">PRODUCT NAME</span>
+        </nav>
+
+        <!-- Main Product Card Info -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <!-- Image Section (Left) -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="aspect-[4/3] bg-surface-container overflow-hidden gold-hairline relative">
+              <img id="main-product-image" class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" src="" alt="Main material image">
+            </div>
+          </div>
+
+          <!-- Text Section (Right) -->
+          <div class="lg:col-span-6 space-y-8">
+            <div class="space-y-2">
+              <span id="product-brand" class="font-label-caps text-xs text-secondary tracking-widest uppercase font-semibold">BRAND NAME</span>
+              <h1 id="product-title" class="font-display-lg text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-primary">PRODUCT NAME</h1>
+            </div>
+            
+            <p id="product-description" class="text-on-surface-variant font-body-lg text-sm sm:text-base leading-relaxed">
+              Detailed descriptions of the selected stone or tile, including geological history, pattern features, and showroom highlight remarks.
+            </p>
+
+            <!-- Chips for sizes & finishes -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 py-6 border-y border-outline-variant/30">
+              <div>
+                <h4 class="font-label-caps text-[10px] text-primary tracking-wider mb-3 font-bold uppercase">AVAILABLE SIZES</h4>
+                <div id="sizes-list" class="flex flex-wrap gap-2">
+                  <!-- Injected dynamically -->
+                </div>
+              </div>
+              <div>
+                <h4 class="font-label-caps text-[10px] text-primary tracking-wider mb-3 font-bold uppercase">AVAILABLE FINISHES</h4>
+                <div id="finishes-list" class="flex flex-wrap gap-2">
+                  <!-- Injected dynamically -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Quote Request CTA Trigger -->
+            <div class="flex flex-col sm:flex-row gap-4">
+              <a href="#quote-form-section" class="bg-primary text-white text-center py-4 px-10 font-label-caps text-[10px] tracking-widest hover:bg-secondary transition-all font-bold uppercase">
+                ENQUIRE NOW
+              </a>
+              <a href="tel:+919924959414" class="border border-outline text-primary text-center py-4 px-10 font-label-caps text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all font-bold uppercase">
+                CALL TO CUSTOMIZE
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Specification Matrix -->
+        <section class="py-12 border-t border-outline-variant/30">
+          <h3 class="font-label-caps text-xs text-primary mb-6 tracking-widest font-bold uppercase">TECHNICAL SPECIFICATIONS</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left font-body-md text-sm border-collapse">
+              <tbody id="specs-table" class="divide-y divide-outline-variant/20">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Quote Form Section -->
+        <section id="quote-form-section" class="py-12 border-t border-outline-variant/30">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-5 space-y-6">
+              <h3 class="font-headline-sm text-2xl text-primary font-bold">Request a Quote</h3>
+              <p class="text-on-surface-variant text-sm sm:text-base leading-relaxed">
+                Connect with Uday & Mitesh Khatik directly. Submit this form to obtain details about bulk availability, custom slab cutting, and priorities for Vadodara layout maps.
+              </p>
+              <div class="flex items-center gap-4 text-xs font-label-caps text-on-surface-variant">
+                <span class="material-symbols-outlined text-secondary">verified</span>
+                <span>Direct Showroom Quote • No Middlemen</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 glass-panel p-8 sm:p-12 border border-outline-variant/30 bg-white">
+              <form id="details-quote-form" class="space-y-8">
+                <!-- Hidden inputs for product details -->
+                <input type="hidden" id="form-product-id" name="product_id">
+                <input type="hidden" id="form-product-name" name="product_name">
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div class="relative">
+                    <input type="text" id="name" required class="peer w-full bg-transparent border-0 border-b border-outline py-2 focus:ring-0 focus:border-secondary transition-colors" placeholder=" ">
+                    <label for="name" class="absolute left-0 top-2 font-label-caps text-[10px] text-on-surface-variant/80 transition-all pointer-events-none uppercase">Full Name</label>
+                  </div>
+                  <div class="relative">
+                    <input type="email" id="email" required class="peer w-full bg-transparent border-0 border-b border-outline py-2 focus:ring-0 focus:border-secondary transition-colors" placeholder=" ">
+                    <label for="email" class="absolute left-0 top-2 font-label-caps text-[10px] text-on-surface-variant/80 transition-all pointer-events-none uppercase">Email Address</label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                  <div class="relative">
+                    <input type="tel" id="phone" required class="peer w-full bg-transparent border-0 border-b border-outline py-2 focus:ring-0 focus:border-secondary transition-colors" placeholder=" ">
+                    <label for="phone" class="absolute left-0 top-2 font-label-caps text-[10px] text-on-surface-variant/80 transition-all pointer-events-none uppercase">Phone Number</label>
+                  </div>
+                  <div class="relative">
+                    <select id="finishes-select" class="peer w-full bg-transparent border-0 border-b border-outline py-2 focus:ring-0 focus:border-secondary appearance-none cursor-pointer text-xs uppercase font-semibold">
+                      <option value="" disabled selected>PREFERRED FINISH</option>
+                      <!-- Injected dynamically -->
+                    </select>
+                  </div>
+                </div>
+
+                <div class="relative">
+                  <textarea id="message" rows="4" required class="peer w-full bg-transparent border-0 border-b border-outline py-2 focus:ring-0 focus:border-secondary transition-colors resize-none" placeholder=" "></textarea>
+                  <label for="message" class="absolute left-0 top-2 font-label-caps text-[10px] text-on-surface-variant/80 transition-all pointer-events-none uppercase">Project Requirements (Slab volume, Dimensions, Site address)</label>
+                </div>
+
+                <button type="submit" class="w-full sm:w-auto bg-primary text-white font-label-caps text-[10px] py-4 px-12 hover:bg-secondary transition-all uppercase tracking-widest font-semibold">
+                  SEND QUOTE REQUEST
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- Related Products Section -->
+        <section class="py-12 border-t border-outline-variant/30">
+          <h3 class="font-label-caps text-xs text-primary mb-8 tracking-widest font-bold uppercase">RELATED ARCHITECTURAL SURFACES</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8" id="related-grid">
+            <!-- Injected dynamically -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Success Feedback Toast -->
+  <div class="fixed bottom-10 left-1/2 -translate-x-1/2 translate-y-32 opacity-0 glass-panel border border-secondary px-8 py-4 z-[100] transition-all duration-500 flex items-center gap-4 bg-white shadow-xl" id="toast">
+    <span class="material-symbols-outlined text-secondary">verified</span>
+    <span class="font-label-caps text-[10px] tracking-wider font-semibold">Inquiry Sent Successfully. Uday/Mitesh will connect soon!</span>
+  </div>
+
+  <!-- Footer Section Injection -->
+  <div id="footer-placeholder"></div>
+
+  <!-- Shared Javascript Helper -->
+  <script src="nav-loader.js"></script>
+  <!-- Catalogue Data -->
+  <script src="products-data.js"></script>
+
+  <!-- Dynamic Product Detail Controller -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const productId = urlParams.get('id');
+      
+      const loadingEl = document.getElementById('loading');
+      const errorEl = document.getElementById('error');
+      const contentEl = document.getElementById('details-content');
+
+      if (!productId) {
+        loadingEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      // Find product
+      const product = productsData.find(p => p.id === productId);
+      if (!product) {
+        loadingEl.classList.add('hidden');
+        errorEl.classList.remove('hidden');
+        return;
+      }
+
+      // Inject details
+      document.title = `${product.name} | KPK & BROS Luxury Showroom`;
+      
+      // Breadcrumbs
+      document.getElementById('breadcrumb-category').innerText = product.category;
+      document.getElementById('breadcrumb-category').parentElement.href = `products.html?category=${product.category}`;
+      document.getElementById('breadcrumb-name').innerText = product.name;
+      
+      // Main Content
+      document.getElementById('main-product-image').src = product.images[0];
+      document.getElementById('main-product-image').alt = product.name;
+      document.getElementById('product-brand').innerText = product.brand;
+      document.getElementById('product-title').innerText = product.name;
+      document.getElementById('product-description').innerText = product.description;
+
+      // Hidden Form Inputs
+      document.getElementById('form-product-id').value = product.id;
+      document.getElementById('form-product-name').value = product.name;
+
+      // Sizes chips
+      const sizesContainer = document.getElementById('sizes-list');
+      sizesContainer.innerHTML = '';
+      product.sizes.forEach(s => {
+        const chip = document.createElement('span');
+        chip.className = 'px-3 py-1 bg-surface-container-low text-[10px] font-label-caps tracking-wide text-secondary uppercase font-semibold';
+        chip.innerText = s;
+        sizesContainer.appendChild(chip);
+      });
+
+      // Finishes chips
+      const finishesContainer = document.getElementById('finishes-list');
+      const finishesSelect = document.getElementById('finishes-select');
+      finishesContainer.innerHTML = '';
+      product.finishes.forEach(f => {
+        const chip = document.createElement('span');
+        chip.className = 'px-3 py-1 border border-outline-variant/60 text-[10px] font-label-caps tracking-wide text-on-surface-variant/80 uppercase font-semibold';
+        chip.innerText = f;
+        finishesContainer.appendChild(chip);
+
+        // Add option to select dropdown
+        const opt = document.createElement('option');
+        opt.value = f;
+        opt.innerText = f;
+        finishesSelect.appendChild(opt);
+      });
+
+      // Specs Table
+      const specsContainer = document.getElementById('specs-table');
+      specsContainer.innerHTML = '';
+      Object.entries(product.specifications).forEach(([key, val]) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td class="py-4 font-label-caps text-[10px] tracking-wider text-on-surface-variant/75 w-1/3 uppercase font-bold">${key}</td>
+          <td class="py-4 text-primary font-semibold text-xs">${val}</td>
+        `;
+        specsContainer.appendChild(row);
+      });
+
+      // Related Products list
+      const relatedGrid = document.getElementById('related-grid');
+      relatedGrid.innerHTML = '';
+      const relatedProds = productsData.filter(p => product.related.includes(p.id)).slice(0, 3);
+      
+      relatedProds.forEach(rel => {
+        const relCol = document.createElement('a');
+        relCol.href = `product-details.html?id=${rel.id}`;
+        relCol.className = 'group block space-y-3 bg-white p-4 border border-outline-variant/20 hover:border-secondary transition-colors duration-300';
+        relCol.innerHTML = `
+          <div class="aspect-[4/3] bg-surface-container overflow-hidden gold-hairline">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="${rel.images[0]}" alt="${rel.name}">
+          </div>
+          <div>
+            <span class="font-label-caps text-[8px] text-secondary tracking-widest uppercase font-semibold">${rel.brand}</span>
+            <h4 class="font-headline-sm text-sm text-primary font-bold group-hover:text-secondary transition-colors mt-0.5">${rel.name}</h4>
+          </div>
+        `;
+        relatedGrid.appendChild(relCol);
+      });
+
+      // Show details block
+      loadingEl.classList.add('hidden');
+      contentEl.classList.remove('hidden');
+    });
+
+    // Form submission inside template page
+    const form = document.getElementById('details-quote-form');
+    const toast = document.getElementById('toast');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Show success toast
+      toast.classList.remove('translate-y-32', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      
+      // Clear form fields
+      form.reset();
+
+      // Hide toast after 4 seconds
+      setTimeout(() => {
+        toast.classList.add('translate-y-32', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 4000);
+    });
+  </script>
+</body>
+</html>
